@@ -12,7 +12,7 @@ RUN pnpm build
 # 产物输出到 /app/backend/internal/web/dist (vite outDir 配置为 ../backend/...)
 
 # ---- 后端构建 ----
-FROM --platform=$BUILDPLATFORM golang:1.27.1-alpine AS backend
+FROM --platform=$BUILDPLATFORM golang:1.27.4-alpine AS backend
 ARG TARGETOS
 ARG TARGETARCH
 ARG VERSION=dev
@@ -29,7 +29,7 @@ RUN --mount=type=cache,target=/go/pkg/mod \
     go build -trimpath -ldflags="-s -w -X dengdeng/internal/version.Version=${VERSION} -X dengdeng/internal/version.Commit=${COMMIT} -X dengdeng/internal/version.BuildTime=${BUILD_TIME}" -o /dengdeng ./cmd/server
 
 # ---- 运行时 ----
-FROM alpine:3.24
+FROM alpine:3.25
 RUN apk add --no-cache ca-certificates tzdata && adduser -D -u 1000 dengdeng
 USER dengdeng
 WORKDIR /app
